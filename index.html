@@ -1,17 +1,1157 @@
 <!doctype html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description"
-        content="Saurabh Maurya — Artist, Designer, Developer. A portfolio of visual design and web applications." />
-    <title>Saurabh — Artist · Designer · Developer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Saurabh Maurya — Artist, Designer, Developer. A portfolio of visual design and web applications.">
+<title>Saurabh — Artist · Designer · Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root {
+    --bg: #f3f1ec;
+    --ink: #111;
+    --muted: #77746d;
+    --line: #d7d3cb
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -moz-tap-highlight-color: transparent;
+    -ms-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Manrope, Arial, sans-serif
+}
+
+a {
+    text-decoration: none;
+    color: inherit
+}
+
+button {
+    font: inherit
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 4vw;
+    mix-blend-mode: multiply
+}
+
+nav {
+    backdrop-filter: blur(6px);
+}
+
+.nav-logo {
+    font-weight: 700;
+    font-size: 22px
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    font-size: 12px
+}
+
+.resume {
+    font-size: 12px;
+    border-bottom: 1px solid #111
+}
+
+.hero {
+    min-height: 100vh;
+    padding: 100px 4vw 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between
+}
+
+.hero-top, .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font: 11px 'DM Mono', monospace;
+    letter-spacing: .08em
+}
+
+.name {
+    font-size: clamp(16vw, 22vw, 27vw);
+    line-height: .75;
+    margin: 0 -1vw;
+    letter-spacing: -.095em;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    cursor: default
+}
+
+.name span {
+    display: inline-block;
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1), letter-spacing .45s cubic-bezier(.2, .8, .2, 1)
+}
+
+.name span:hover {
+    transform: scaleX(1.16);
+    letter-spacing: .025em
+}
+
+.name:has(span:hover) span:not(:hover) {
+    transform: scaleX(.96)
+}
+
+.eyebrow {
+    font-size: 12px;
+    margin: 20px 0 15px;
+    padding: 20px 0;
+}
+
+.intro {
+    font: 14px/1.5 'DM Mono', monospace;
+    max-width: 520px;
+    margin: 0
+}
+
+.circle-link {
+    width: 58px;
+    height: 58px;
+    border: 1px solid #111;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    transition: .3s
+}
+
+.circle-link:hover {
+    background: #111;
+    color: #fff
+}
+
+.section {
+    padding: 120px 4vw;
+    border-top: 1px solid var(--line)
+}
+
+.section-label {
+    font: 11px 'DM Mono', monospace;
+    color: var(--muted);
+    letter-spacing: .08em;
+    margin-bottom: 65px;
+    transition: all .3s ease-in-out;
+}
+
+.section-label:hover {
+    font: 18px 'DM Mono', monospace;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5vw
+}
+
+.about-copy {
+    max-width: 900px
+}
+
+.about-phrase {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15em;
+    margin: 0 0 45px;
+    line-height: .95
+}
+
+.about-copy .word {
+    font-size: clamp(40px, 6vw, 90px);
+    letter-spacing: -.055em;
+    font-weight: 600
+}
+
+.about-copy .word span {
+    display: inline-block;
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1), letter-spacing .45s cubic-bezier(.2, .8, .2, 1)
+}
+
+.about-copy .word span:hover {
+    transform: scaleX(1.12);
+    letter-spacing: .02em
+}
+
+.about-copy .word:has(span:hover) span:not(:hover) {
+    transform: scaleX(.96)
+}
+
+.about-copy .word.accent {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 400
+}
+
+.about h2 {
+    font-size: clamp(40px, 6vw, 90px);
+    line-height: .95;
+    letter-spacing: -.055em;
+    margin: 0 0 45px;
+    font-weight: 600;
+}
+
+.about em, .contact em {
+    font-family: Georgia, serif;
+    font-weight: 400
+}
+
+.about p {
+    max-width: 720px;
+    font-size: 18px;
+    line-height: 1.65;
+    color: #4f4d48
+}
+
+.work-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 65px;
+}
+
+.work-phrase {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .12em;
+    margin: 0;
+    line-height: .95
+}
+
+.work-head .word {
+    font-size: clamp(20px, 2.2vw, 34px);
+    letter-spacing: -.05em;
+    font-weight: 600
+}
+
+.work-head .word span {
+    display: inline-block;
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1), letter-spacing .45s cubic-bezier(.2, .8, .2, 1)
+}
+
+.work-head .word span:hover {
+    transform: scaleX(1.12);
+    letter-spacing: .02em
+}
+
+.work-head .word:has(span:hover) span:not(:hover) {
+    transform: scaleX(.96)
+}
+
+.work-head .work-phrase span {
+    margin: 0;
+    font-size: clamp(20px, 2.2vw, 34px);
+    color: var(--ink);
+    letter-spacing: -.05em;
+    transition: all .3s ease-in-out;
+}
+
+.work-head .work-phrase span:hover {
+    font-size: clamp(20px, 2.2vw, 34px);
+}
+
+.work-head span {
+    font: 11px 'DM Mono', monospace;
+    color: var(--muted);
+    transition: all .3s ease-in-out;
+}
+
+.work-head span:hover {
+    font: 18px 'DM Mono', monospace;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px 35px
+}
+
+.project.featured:first-child {
+    grid-column: span 2
+}
+
+.project-media {
+    height: 480px;
+    background: #ddd9d0;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer
+}
+
+.project.featured:first-child .project-media {
+    height: 650px
+}
+
+.media-inner {
+    position: absolute;
+    inset: 9% 8%;
+    background: #171717;
+    color: #f3f1ec;
+    display: grid;
+    place-items: center;
+    font: clamp(28px, 5vw, 80px) 'DM Mono', monospace;
+    letter-spacing: -.08em;
+    transform: rotate(-3deg);
+    transition: .6s cubic-bezier(.2, .8, .2, 1)
+}
+
+.project:nth-child(2) .media-inner {
+    transform: rotate(3deg);
+}
+
+.project:nth-child(3n) .media-inner {
+    transform: rotate(0)
+}
+
+.project-media:hover .media-inner {
+    transform: rotate(0) scale(1.035)
+}
+
+.project-index {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    font: 11px 'DM Mono', monospace
+}
+
+.project-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line)
+}
+
+.project-cat {
+    font: 10px 'DM Mono', monospace;
+    color: var(--muted)
+}
+
+.project h3 {
+    font-size: 28px;
+    margin: 8px 0
+}
+
+.project p {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 450px;
+    line-height: 1.5;
+    margin: 0
+}
+
+.project-actions {
+    display: flex;
+    gap: 18px;
+    white-space: nowrap;
+    align-items: flex-start
+}
+
+.project-actions button, .project-actions a {
+    border: 0;
+    background: none;
+    padding: 0;
+    border-bottom: 1px solid #111;
+    font-size: 11px;
+    cursor: pointer
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 5vw
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px
+}
+
+.skill-grid div {
+    display: flex;
+    flex-direction: column;
+    transition: all .3s ease-in-out;
+    padding: 12px 18px;
+    transition: all .3s ease-in-out;
+}
+
+.skill-grid div:hover {
+    transform: scale(1.05);
+    border: 1px solid #111;
+}
+
+.skill-grid h3 {
+    font-size: 14px
+}
+
+.skill-grid p {
+    font: 14px/1.7 'DM Mono', monospace;
+    color: var(--muted)
+}
+
+.contact {
+    min-height: 80vh;
+    display: grid;
+    grid-template-columns: 1fr 3fr
+}
+
+.contact-phrase {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .12em;
+    margin: 0 0 65px;
+    line-height: .8
+}
+
+.word {
+    display: inline-flex;
+    align-items: baseline;
+    font-size: clamp(65px, 11vw, 170px);
+    letter-spacing: -.07em;
+    font-weight: 700
+}
+
+.word span {
+    display: inline-block;
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1), letter-spacing .45s cubic-bezier(.2, .8, .2, 1)
+}
+
+.word span:hover {
+    transform: scaleX(1.12);
+    letter-spacing: .02em
+}
+
+.word:has(span:hover) span:not(:hover) {
+    transform: scaleX(.96)
+}
+
+.word.accent {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 400
+}
+
+.contact-inner>a {
+    font: 18px 'DM Mono', monospace;
+    border-bottom: 1px solid #111
+}
+
+.socials {
+    display: flex;
+    gap: 25px;
+    margin-top: 80px;
+    font: 13px 'DM Mono', monospace;
+}
+
+.socials a {
+    transition: all .3s ease-in-out;
+}
+
+.socials a:hover {
+    font: 18px 'DM Mono', monospace;
+    border-bottom: 1px solid #111;
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 25px 4vw;
+    display: flex;
+    justify-content: space-around;
+    font: 10px 'DM Mono', monospace;
+    color: var(--muted)
+}
+
+footer a {
+    color: var(--muted);
+    border-bottom: 1px solid var(--muted);
+}
+
+footer a:hover {
+    color: #111;
+    border-bottom: 1px solid #111
+}
+
+.add {
+    display: flex;
+    gap: 5px;
+    align-items: center
+}
+
+.add span {
+    font: 10px 'DM Mono', monospace;
+    color: var(--muted);
+    transition: all .3s ease-in-out;
+}
+
+.add span:hover {
+    font: 18px 'DM Mono', monospace;
+    border-bottom: 1px solid #111;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .72);
+    z-index: 50;
+    padding: 4vw;
+    display: grid;
+    place-items: center
+}
+
+.modal {
+    background: var(--bg);
+    width: min(1200px, 100%);
+    max-height: 92vh;
+    overflow: auto
+}
+
+.modal-head {
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line)
+}
+
+.modal-head span, .modal-foot {
+    font: 10px 'DM Mono', monospace;
+    color: var(--muted)
+}
+
+.modal-head h2 {
+    font-size: 35px;
+    margin: 5px 0
+}
+
+.modal-head button {
+    width: auto;
+    height: 32px;
+    border: 1px solid #111;
+    padding: 4px 15px;
+    background: none;
+    cursor: pointer;
+    transition: all .3s ease-in-out;
+}
+
+.modal-head button:hover {
+    background: #111;
+    color: #fff
+}
+
+.preview {
+    background: #c9c6bf;
+    min-height: 550px;
+    padding: 30px
+}
+
+.browser {
+    height: 32px;
+    background: #e9e6df;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 12px;
+    font: 9px 'DM Mono', monospace
+}
+
+.dots {
+    font-size: 7px
+}
+
+.address {
+    color: #777;
+    overflow: hidden;
+    white-space: nowrap
+}
+
+.preview iframe {
+    width: 100%;
+    height: 620px;
+    border: 0;
+    background: #fff
+}
+
+.empty-preview {
+    height: 550px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font: 12px 'DM Mono', monospace;
+    color: #555
+}
+
+.modal-foot {
+    padding: 20px 30px;
+    display: flex;
+    gap: 25px;
+    align-items: center
+}
+
+.modal-foot p {
+    margin-right: auto
+}
+
+.modal-foot a {
+    color: #111;
+    border-bottom: 1px solid #111
+}
+
+@media(max-width:800px) {
+    nav {
+        padding: 18px 5vw
+    }
+
+    .nav-links {
+        display: none
+    }
+
+    .hero {
+        padding: 85px 5vw 35px
+    }
+
+    .hero-top, .hero-bottom {
+        font-size: 9px
+    }
+
+    .hero-bottom {
+        gap: 20px;
+        align-items: flex-end
+    }
+
+    .intro {
+        font-size: 11px
+    }
+
+    .circle-link {
+        width: 45px;
+        height: 45px
+    }
+
+    .section {
+        padding: 85px 5vw
+    }
+
+    .about, .skills, .contact {
+        grid-template-columns: 1fr;
+        gap: 40px
+    }
+
+    .section-label {
+        margin-bottom: 35px
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+        gap: 65px
+    }
+
+    .project.featured:first-child {
+        grid-column: auto
+    }
+
+    .project-media, .project.featured:first-child .project-media {
+        height: 360px
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr
+    }
+
+    .project-info {
+        display: block
+    }
+
+    .project-actions {
+        margin-top: 20px
+    }
+
+    .contact {
+        min-height: 70vh
+    }
+
+    .contact-inner h2 {
+        font-size: 18vw
+    }
+
+    .modal-backdrop {
+        padding: 12px
+    }
+
+    .preview {
+        padding: 12px
+    }
+
+    .preview iframe {
+        height: 55vh
+    }
+
+    .modal-foot {
+        display: block
+    }
+
+    .modal-foot a {
+        display: inline-block;
+        margin: 12px 15px 0 0
+    }
+
+    footer {
+        gap: 15px;
+        flex-wrap: wrap
+    }
+}
+
+::-webkit-scrollbar {
+    width: 8px
+}
+
+::-webkit-scrollbar-track {
+    background: #e9e6df
+}
+
+::-webkit-scrollbar-thumb {
+    background: #111
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *:before, *:after {
+        scroll-behavior: auto !important;
+        transition: none !important
+    }
+}
+
+nav { mix-blend-mode: normal; background: rgba(243,241,236,.82); backdrop-filter: blur(10px); }
+.name span { animation: rise .9s cubic-bezier(.2,.8,.2,1) backwards; }
+.name span:nth-child(2) { animation-delay: .05s } .name span:nth-child(3) { animation-delay: .1s }
+.name span:nth-child(4) { animation-delay: .15s } .name span:nth-child(5) { animation-delay: .2s }
+.name span:nth-child(6) { animation-delay: .25s } .name span:nth-child(7) { animation-delay: .3s }
+@keyframes rise { from { opacity: 0; transform: translateY(.3em) } }
+.section { scroll-margin-top: 40px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 45px; }
+.filters button { background: none; color: var(--ink); border: 1px solid var(--ink); border-radius: 40px; padding: 8px 18px; font: 12px 'DM Mono', monospace; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.media-inner { font-size: clamp(24px, 4vw, 64px); text-align: center; overflow: hidden; box-shadow: 0 24px 40px -22px rgba(0,0,0,.55); }
+.media-inner > span { padding: 0 16px; }
+.media-inner iframe { position: absolute; top: 0; left: 0; width: 250%; height: 250%; transform: scale(.4); transform-origin: 0 0; border: 0; background: #fff; pointer-events: none; opacity: 0; transition: opacity .5s; }
+.media-inner iframe.ready { opacity: 1; }
+.badge { position: absolute; top: 14px; left: 18px; font: 11px 'DM Mono', monospace; }
+.badge::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #1c8c4e; margin-right: 6px; }
+.contact { background: #111; color: var(--bg); }
+.socials a:hover { border-bottom-color: currentColor; }
+@media (prefers-reduced-motion: reduce) { .name span { animation: none; } }
+</style>
 </head>
-
 <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-</body>
+<nav>
+  <a class="nav-logo" href="#top">S.</a>
+  <div class="nav-links"><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <a class="resume" href="#contact">Resume ↗</a>
+</nav>
 
+<main>
+  <section class="hero" id="top">
+    <div class="hero-top"><span>PORTFOLIO / 2026</span><span>INDIA</span></div>
+    <h1 class="name" aria-label="Saurabh"><span>S</span><span>A</span><span>U</span><span>R</span><span>A</span><span>B</span><span>H</span></h1>
+    <div class="hero-bottom">
+      <div>
+        <div class="eyebrow"><div class="add"><span>ARTIST </span>· <span>DESIGNER </span>· <span>DEVELOPER</span></div></div>
+        <p class="intro">I design visuals, build interfaces, and turn ideas into working digital experiences.</p>
+      </div>
+      <a class="circle-link" href="#work" aria-label="See my work">↓</a>
+    </div>
+  </section>
+
+  <section class="about section" id="about">
+    <div class="section-label">01 / ABOUT</div>
+    <div class="about-copy">
+      <h2 class="about-phrase"><span class="word" data-split>Somewhere</span><span class="word" data-split>between</span><span class="word accent" data-split>pixels</span><span class="word" data-split>and</span><span class="word accent" data-split>code.</span></h2>
+      <p>I'm Saurabh Maurya — an artist, graphic designer, and developer who enjoys turning ideas into visual experiences and functional web applications.</p>
+      <p>I work across design and development, combining Photoshop and CorelDRAW with React, Vite, and the MERN stack. From creative visuals to complete web applications, I like building things from the idea stage to a working product.</p>
+    </div>
+  </section>
+
+  <section class="work section" id="work">
+    <div class="section-label">02 / SELECTED WORK</div>
+    <div class="work-head">
+      <h2 class="work-phrase"><span class="word" data-split>Things</span><span class="word" data-split>I've</span><span class="word" data-split>built.</span></h2>
+      <span id="project-count"></span>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="live" aria-pressed="false">Live now</button>
+      <button type="button" data-filter="mern" aria-pressed="false">MERN</button>
+      <button type="button" data-filter="android" aria-pressed="false">Android</button>
+    </div>
+    <div class="projects" id="projects"></div>
+  </section>
+
+  <section class="skills section" id="skills">
+    <div class="section-label">03 / TOOLKIT</div>
+    <div class="skill-grid">
+      <div><h3>Development</h3><p>React · Vite · JavaScript · HTML · CSS · Node.js · Express · MongoDB · REST APIs</p></div>
+      <div><h3>Design</h3><p>CorelDRAW · Adobe Photoshop · Graphic Design · Visual Design · Image Editing</p></div>
+      <div><h3>Tools</h3><p>Git · GitHub · VS Code · Vercel · Modern Web Applications</p></div>
+    </div>
+  </section>
+
+  <section class="contact section" id="contact">
+    <div class="section-label">04 / CONTACT</div>
+    <div class="contact-inner">
+      <h2 class="contact-phrase"><span class="word" data-split>Let's</span><span class="word" data-split>build</span><span class="word accent" data-split>something.</span></h2>
+      <div class="socials">
+        <a href="https://github.com/SaurabhArt111" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/saurabh-maurya-55a66433b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/saurabh_art__111/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><span>SAURABH MAURYA</span><div class="add"><span>ARTIST </span>· <span>DESIGNER </span>· <span>DEVELOPER</span></div><span>© 2026</span></footer>
+<div id="modal-root"></div>
+
+<script>
+// Edit this list to add, remove or reorder projects.
+const projects = [
+  {
+    "id": "code-forge",
+    "index": "01",
+    "name": "Code Forge",
+    "category": "ANDROID · WEB IDE",
+    "description": "A code editor and IDE for Android, with a web version: Monaco editor, terminal, Git, live preview and AI agents.",
+    "github": "https://github.com/SaurabhArt111/CodeForge",
+    "live": "https://code-forge-gamma.vercel.app",
+    "featured": true,
+    "mediaLabel": "CODE FORGE",
+    "color": "#0b4f86"
+  },
+  {
+    "id": "dhruv-folio",
+    "index": "02",
+    "name": "Dhruv Folio",
+    "category": "MERN · PORTFOLIO CMS",
+    "description": "A multi-page portfolio for a graphic designer, with a full admin panel.",
+    "github": "https://github.com/SaurabhArt111/Dhruv-Folio",
+    "live": "https://dhruv-folio.vercel.app",
+    "featured": false,
+    "mediaLabel": "DHRUV FOLIO",
+    "color": "#1f3a36"
+  },
+  {
+    "id": "wisp-chat",
+    "index": "03",
+    "name": "Wisp Chat",
+    "category": "MERN · COMMUNICATION",
+    "description": "An installable real-time chat app with Socket.io, 24-hour status updates and a built-in image editor.",
+    "github": "https://github.com/SaurabhArt111/WispChat",
+    "live": "https://wisp-chat-omega.vercel.app",
+    "featured": false,
+    "mediaLabel": "WISP CHAT",
+    "color": "#0c5c47"
+  },
+  {
+    "id": "cast-desk",
+    "name": "CastDesk",
+    "category": "DESKTOP · MOBILE · LOCAL NETWORK",
+    "description": "Mirror, extend and control screens between computers, phones, tablets and browsers over USB or your local network.",
+    "github": "https://github.com/SaurabhArt111/CastDesk",
+    "live": "https://cast-desk-six.vercel.app",
+    "featured": false,
+    "mediaLabel": "CASTDESK",
+    "index": "04",
+    "color": "#17494d"
+  },
+  {
+    "id": "jarvis",
+    "index": "05",
+    "name": "JARVIS",
+    "category": "PYTHON · KOTLIN · NODE",
+    "description": "One personal assistant across PC and phone, with offline voice and encrypted pairing.",
+    "github": "https://github.com/SaurabhArt111/JARVIS-ECO",
+    "live": "",
+    "featured": true,
+    "mediaLabel": "JARVIS",
+    "color": "#10243f"
+  },
+  {
+    "id": "liquid-glass",
+    "name": "Liquid Glass Kit",
+    "category": "REACT · UI KIT",
+    "description": "A draggable liquid glass effect for React, with a magnifier, search box, switch, slider and button.",
+    "github": "https://github.com/SaurabhArt111/Liquid-Glass-React-kit",
+    "live": "https://liquid-glass-react-kit.vercel.app",
+    "featured": false,
+    "mediaLabel": "LIQUID GLASS KIT",
+    "index": "06",
+    "color": "#4b2a78"
+  },
+  {
+    "id": "drift-x",
+    "index": "07",
+    "name": "Drift X Commune",
+    "category": "MERN · BOOKING",
+    "description": "A premium motorsports and gaming booking experience with management tools.",
+    "github": "https://driftxcommune.com",
+    "live": "https://driftxcommune.com",
+    "featured": true,
+    "mediaLabel": "DRIFT X COMMUNE",
+    "color": "#7a1f1f"
+  },
+  {
+    "id": "attendance-hub",
+    "index": "08",
+    "name": "Attendance Hub",
+    "category": "MERN · MANAGEMENT",
+    "description": "An employee attendance and management web application.",
+    "github": "https://github.com/SaurabhArt111/AttendanceHub",
+    "live": "https://attendancehub-saas.vercel.app",
+    "featured": false,
+    "mediaLabel": "ATTENDANCE HUB",
+    "color": "#2e5a2a"
+  },
+  {
+    "id": "gurjarnagari",
+    "index": "09",
+    "name": "Gurjarnagari Express",
+    "category": "WEB APP",
+    "description": "A nostalgic website about Gujarat’s buses, built as a client and server app.",
+    "github": "https://github.com/SaurabhArt111/Gurjarnagari-Express",
+    "live": "https://gurjarnagari-express.vercel.app",
+    "featured": false,
+    "mediaLabel": "GURJARNAGARI EXPRESS",
+    "color": "#8a1c22"
+  },
+  {
+    "id": "game-center-management",
+    "index": "10",
+    "name": "Game Center Management",
+    "category": "MANAGEMENT SYSTEM",
+    "description": "Game-center management and control system for operational workflows.",
+    "github": "https://github.com/SaurabhArt111/Game-Center",
+    "live": "https://driftxcommune.com",
+    "featured": true,
+    "mediaLabel": "GAME CENTER MANAGEMENT",
+    "color": "#171717"
+  },
+  {
+    "id": "pixel-reducer",
+    "index": "11",
+    "name": "Pixel Reducer",
+    "category": "MERN · UTILITY",
+    "description": "A batch image resizer that keeps aspect ratios, filenames and folder structure.",
+    "github": "https://github.com/SaurabhArt111/Pixel-Reducer",
+    "live": "",
+    "featured": false,
+    "mediaLabel": "PIXEL REDUCER",
+    "color": "#171717"
+  },
+  {
+    "id": "yarn",
+    "index": "12",
+    "name": "Yarn Calculator",
+    "category": "ANDROID · UTILITY",
+    "description": "An Android app for yarn calculations.",
+    "github": "https://github.com/SaurabhArt111/YarnCalculator",
+    "live": "",
+    "featured": false,
+    "mediaLabel": "YARN CALCULATOR",
+    "color": "#171717"
+  },
+  {
+    "id": "dynamic-qr",
+    "embed": false,
+    "index": "13",
+    "name": "Dynamic QR",
+    "category": "MERN · UTILITY",
+    "description": "A dynamic QR management application built for practical everyday use.",
+    "github": "https://github.com/SaurabhArt111/DynamicQR",
+    "live": "https://dynamicqr-iota.vercel.app",
+    "featured": false,
+    "mediaLabel": "DYNAMIC QR",
+    "color": "#171717"
+  },
+  {
+    "id": "compressor",
+    "index": "14",
+    "name": "Compressor",
+    "category": "MERN · WEB APP",
+    "description": "A web application for compressing and handling digital media.",
+    "github": "",
+    "live": "",
+    "featured": false,
+    "mediaLabel": "COMPRESSOR",
+    "color": "#171717"
+  },
+  {
+    "id": "lan-chat",
+    "index": "15",
+    "name": "LAN-CHAT",
+    "category": "MERN · COMMUNICATION",
+    "description": "A local network communication application with a modern chat interface.",
+    "github": "https://github.com/SaurabhArt111/LAN-CHAT",
+    "live": "",
+    "featured": false,
+    "mediaLabel": "LAN-CHAT",
+    "color": "#171717"
+  },
+  {
+    "id": "movie-booking",
+    "index": "16",
+    "name": "Movie Booking",
+    "category": "PHP · WEB APP",
+    "description": "A PHP-based movie booking application with database-backed workflows.",
+    "github": "https://github.com/SaurabhArt111/Movie_booking_php",
+    "live": "",
+    "featured": false,
+    "mediaLabel": "MOVIE BOOKING",
+    "color": "#171717"
+  },
+  {
+    "id": "event-planner",
+    "index": "17",
+    "name": "Event Planner",
+    "category": "MERN · MANAGEMENT",
+    "description": "A web application for planning and managing events.",
+    "github": "https://github.com/SaurabhArt111/Event-Planner",
+    "live": "",
+    "featured": false,
+    "mediaLabel": "EVENT PLANNER",
+    "color": "#171717"
+  },
+  {
+    "id": "quiz_show",
+    "index": "18",
+    "name": "Quiz Show",
+    "category": "MERN · GAMES",
+    "description": "A web application for hosting and managing quiz competitions.",
+    "github": "https://github.com/SaurabhArt111/Quiz_Show",
+    "live": "",
+    "featured": true,
+    "mediaLabel": "QUIZ SHOW",
+    "color": "#171717"
+  },
+  {
+    "id": "jern",
+    "name": "Jern",
+    "category": "WEB APP",
+    "description": "A JERN stack web project.",
+    "github": "https://github.com/SaurabhArt111/jern-stack",
+    "live": "https://jern-psi.vercel.app",
+    "featured": false,
+    "mediaLabel": "JERN",
+    "index": "19",
+    "color": "#171717"
+  }
+];
+
+// Wrap each letter in a span for the hover stretch effect.
+document.querySelectorAll('[data-split]').forEach(word => {
+  word.innerHTML = Array.from(word.textContent, c => `<span>${c}</span>`).join('');
+});
+
+const link = (url, text) => url ? `<a href="${url}" target="_blank" rel="noopener">${text} ↗</a>` : '';
+const grid = document.getElementById('projects');
+const modalRoot = document.getElementById('modal-root');
+
+document.getElementById('project-count').textContent =
+  `${String(projects.length).padStart(2, '0')} PROJECTS`;
+
+const filters = {
+  all: () => true,
+  live: p => p.live,
+  mern: p => p.category.includes('MERN'),
+  android: p => /ANDROID|KOTLIN/.test(p.category)
+};
+function renderProjects(filter) {
+grid.innerHTML = projects.filter(filters[filter]).map(p => { const i = projects.indexOf(p); return `
+  <article class="project ${p.featured ? 'featured' : ''}">
+    <div class="project-media" data-open="${i}">
+      <div class="media-inner" style="background:${p.color}" data-live="${p.embed === false ? '' : p.live}"><span>${p.mediaLabel}</span></div>
+      ${p.live ? '<div class="badge">Live</div>' : ''}
+      <div class="project-index">${p.index}</div>
+    </div>
+    <div class="project-info">
+      <div><span class="project-cat">${p.category}</span><h3>${p.name}</h3><p>${p.description}</p></div>
+      <div class="project-actions"><button type="button" data-open="${i}">View project ↗</button>${link(p.github, 'GitHub')}</div>
+    </div>
+  </article>`; }).join('');
+}
+renderProjects('all');
+
+document.getElementById('filters').addEventListener('click', e => {
+  const button = e.target.closest('[data-filter]');
+  if (!button) return;
+  e.currentTarget.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === button));
+  renderProjects(button.dataset.filter);
+});
+
+// With a mouse, hovering a live project loads the real site inside its card.
+if (matchMedia('(hover: hover)').matches) {
+  grid.addEventListener('mouseover', e => {
+    const screen = e.target.closest('.project-media')?.querySelector('.media-inner');
+    if (!screen || !screen.dataset.live || screen.querySelector('iframe')) return;
+    const frame = document.createElement('iframe');
+    frame.src = screen.dataset.live;
+    frame.title = '';
+    frame.tabIndex = -1;
+    frame.onload = () => frame.classList.add('ready');
+    screen.append(frame);
+  });
+}
+
+function openModal(p) {
+  modalRoot.innerHTML = `
+    <div class="modal-backdrop">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="${p.name}">
+        <div class="modal-head">
+          <div><span>${p.category}</span><h2>${p.name}</h2></div>
+          <button type="button" data-close>Close ×</button>
+        </div>
+        <div class="preview">
+          <div class="browser"><div class="dots">● ● ●</div><div class="address">${p.live || 'Live URL not configured'}</div></div>
+          ${p.live && p.embed !== false
+            ? `<iframe title="${p.name}" src="${p.live}"></iframe>`
+            : `<div class="empty-preview">${p.live
+              ? `<div><p>This site can’t be previewed inside another page.</p>${link(p.live, 'Open live site')}</div>`
+              : 'Live preview isn’t available for this project yet.'}</div>`}
+        </div>
+        <div class="modal-foot"><p>${p.description}</p>${link(p.live, 'Open live site')}${link(p.github, 'GitHub')}</div>
+      </div>
+    </div>`;
+  modalRoot.querySelector('[data-close]').focus();
+}
+const closeModal = () => { modalRoot.innerHTML = ''; };
+
+grid.addEventListener('click', e => {
+  const trigger = e.target.closest('[data-open]');
+  if (trigger) openModal(projects[trigger.dataset.open]);
+});
+modalRoot.addEventListener('click', e => {
+  if (e.target.matches('.modal-backdrop, [data-close]')) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
 </html>
