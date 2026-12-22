@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Saurabh Maurya — Artist, Designer, Developer. A portfolio of visual design and web applications.">
 <title>Saurabh — Artist · Designer · Developer</title>
+<meta name="theme-color" content="#f3f1ec">
+<meta property="og:title" content="Saurabh Maurya — Artist · Designer · Developer">
+<meta property="og:description" content="Visual design and web &amp; Android apps, from idea to working product.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saurabhart111.github.io/">
+<link rel="canonical" href="https://saurabhart111.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='40' fill='%23f3f1ec'%3ES.%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
@@ -761,13 +768,91 @@ nav { mix-blend-mode: normal; background: rgba(243,241,236,.82); backdrop-filter
 .contact { background: #111; color: var(--bg); }
 .socials a:hover { border-bottom-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .name span { animation: none; } }
+
+/* ── v2 additions ─────────────────────────────────────────── */
+.section { scroll-margin-top: 72px; }
+.skill-grid div { border: 1px solid transparent; }      /* no layout jump when the hover border appears */
+.menu-btn { display: none; background: none; border: 1px solid var(--ink); border-radius: 40px; padding: 6px 14px; font: 12px 'DM Mono', monospace; color: var(--ink); cursor: pointer; }
+.more-wrap { display: flex; justify-content: center; margin-top: 70px; }
+.more { background: none; border: 1px solid var(--ink); border-radius: 40px; padding: 12px 26px; font: 12px 'DM Mono', monospace; color: var(--ink); cursor: pointer; transition: background-color .25s, color .25s; }
+.more:hover { background: var(--ink); color: var(--bg); }
+.contact .socials a { border-bottom: 1px solid transparent; }
+.mprev { min-height: 0; padding: 18px; background: #fff; display: grid; gap: 12px; }
+.mprev-art { aspect-ratio: 4 / 3; background: var(--c); color: #f3f1ec; display: grid; place-items: center; text-align: center;
+  font: clamp(22px, 7vw, 34px) 'DM Mono', monospace; letter-spacing: -.06em; padding: 0 12px; }
+.mprev-open { display: block; text-align: center; background: #111; color: #f3f1ec; padding: 15px; font: 14px 'DM Mono', monospace; }
+.mprev-load { background: none; border: 1px solid #111; padding: 13px; font: 13px 'DM Mono', monospace; color: #111; cursor: pointer; }
+.preview iframe.mframe { display: block; width: 100%; height: 70vh; height: 70svh; border: 0; background: #fff; }
+/* "Things I've built." picked up the mono 11px rule meant only for the "19 PROJECTS" label */
+.work-head .work-phrase { gap: .28em; }
+.work-head .work-phrase span { font-family: Manrope, Arial, sans-serif; font-weight: 600; font-size: inherit; }
+.work-head .work-phrase .word { font-size: clamp(34px, 4.4vw, 64px); }
+.work-head .work-phrase span:hover { font-family: Manrope, Arial, sans-serif; font-size: inherit; }
+
+/* Hover effects only where there is a real hover (mouse/trackpad): on phones a tap would leave
+   them stuck, and growing font-size on hover makes text jump. */
+@media (hover: none) {
+  .name span:hover, .word span:hover, .about-copy .word span:hover, .work-head .word span:hover { transform: none; letter-spacing: inherit; }
+  .name:has(span:hover) span:not(:hover), .word:has(span:hover) span:not(:hover) { transform: none; }
+  .section-label:hover { font: 11px 'DM Mono', monospace; }
+  .work-head span:hover { font: 11px 'DM Mono', monospace; }
+  .add span:hover { font: 10px 'DM Mono', monospace; border-bottom: 0; }
+  .socials a:hover { font: 13px 'DM Mono', monospace; }
+  .skill-grid div:hover { transform: none; border-color: transparent; }
+  .project-media:hover .media-inner { transform: rotate(-3deg); }
+  .project:nth-child(2) .project-media:hover .media-inner { transform: rotate(3deg); }
+  .project:nth-child(3n) .project-media:hover .media-inner { transform: rotate(0); }
+}
+
+@media (max-width: 800px) {
+  nav { padding: 14px 5vw; }
+  .resume { display: none; }
+  .menu-btn { display: block; }
+  .nav-links { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0;
+    background: rgba(243,241,236,.97); border-bottom: 1px solid var(--line); font: 15px 'DM Mono', monospace;
+    padding: 0 5vw; max-height: 0; overflow: hidden; transition: max-height .3s cubic-bezier(.2,.8,.2,1), padding .3s; }
+  .nav-links.open { max-height: 320px; padding: 8px 5vw 16px; }
+  .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .nav-links a:last-child { border-bottom: 0; }
+  .hero { min-height: 100svh; padding: 80px 5vw 32px; }
+  .name { margin: 0; }
+  .hero-top, .hero-bottom { font-size: 10px; }
+  .intro { font-size: 13px; }
+  .eyebrow { margin: 12px 0 8px; padding: 10px 0; }
+  .about h2, .about-copy .word { font-size: clamp(38px, 11vw, 60px); }
+  .about p { font-size: 16px; }
+  .work-head { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 30px; }
+  .work-head .work-phrase .word { font-size: clamp(32px, 10vw, 48px); }
+  .filters { margin-bottom: 30px; }
+  .filters button { padding: 8px 14px; }
+  .project-media, .project.featured:first-child .project-media { height: auto; aspect-ratio: 4 / 3.2; }
+  .project h3 { font-size: 24px; }
+  .project p { font-size: 14px; }
+  .project-actions button, .project-actions a { font-size: 13px; padding: 6px 0; }
+  .skill-grid { gap: 10px; }
+  .skill-grid div { padding: 8px 0; }
+  .word { font-size: clamp(54px, 17vw, 110px); }
+  .socials { flex-wrap: wrap; gap: 18px 26px; margin-top: 50px; font-size: 15px; }
+  .contact { min-height: auto; }
+  footer { flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .modal-head { padding: 18px 16px; }
+  .modal-head h2 { font-size: 26px; }
+  .modal-foot { padding: 16px; }
+  .modal { max-height: 94svh; }
+  .preview { min-height: 0; }
+  .empty-preview { height: auto; padding: 40px 16px; }
+}
+@media (max-width: 380px) {
+  .hero-bottom { flex-direction: column; align-items: flex-start; }
+}
 </style>
 </head>
 <body>
 <nav>
   <a class="nav-logo" href="#top">S.</a>
-  <div class="nav-links"><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
-  <a class="resume" href="#contact">Resume ↗</a>
+  <div class="nav-links" id="nav-links"><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <a class="resume" href="#contact">Say hello ↗</a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
 </nav>
 
 <main>
@@ -805,6 +890,7 @@ nav { mix-blend-mode: normal; background: rgba(243,241,236,.82); backdrop-filter
       <button type="button" data-filter="android" aria-pressed="false">Android</button>
     </div>
     <div class="projects" id="projects"></div>
+    <div class="more-wrap"><button type="button" class="more" id="more" hidden></button></div>
   </section>
 
   <section class="skills section" id="skills">
@@ -972,12 +1058,12 @@ const projects = [
     "index": "12",
     "name": "Yarn Calculator",
     "category": "ANDROID · UTILITY",
-    "description": "An Android app for yarn calculations.",
+    "description": "An offline warping calculator for textile work: yarn weight ↔ length in Denier, Cotton Ne and Tex, with history and Hindi.",
     "github": "https://github.com/SaurabhArt111/YarnCalculator",
-    "live": "",
+    "live": "https://saurabhart111.github.io/yarncalc/",
     "featured": false,
     "mediaLabel": "YARN CALCULATOR",
-    "color": "#171717"
+    "color": "#4f378b"
   },
   {
     "id": "dynamic-qr",
@@ -1084,8 +1170,16 @@ const filters = {
   mern: p => p.category.includes('MERN'),
   android: p => /ANDROID|KOTLIN/.test(p.category)
 };
+const FIRST = 8;
+let showAll = false, currentFilter = 'all';
 function renderProjects(filter) {
-grid.innerHTML = projects.filter(filters[filter]).map(p => { const i = projects.indexOf(p); return `
+currentFilter = filter;
+const list = projects.filter(filters[filter]);
+const shown = showAll ? list : list.slice(0, FIRST);
+const more = document.getElementById('more');
+more.hidden = list.length <= FIRST;
+more.textContent = showAll ? 'Show fewer ↑' : `Show all ${list.length} projects ↓`;
+grid.innerHTML = shown.map(p => { const i = projects.indexOf(p); return `
   <article class="project ${p.featured ? 'featured' : ''}">
     <div class="project-media" data-open="${i}">
       <div class="media-inner" style="background:${p.color}" data-live="${p.embed === false ? '' : p.live}"><span>${p.mediaLabel}</span></div>
@@ -1099,6 +1193,11 @@ grid.innerHTML = projects.filter(filters[filter]).map(p => { const i = projects.
   </article>`; }).join('');
 }
 renderProjects('all');
+
+document.getElementById('more').addEventListener('click', () => {
+  showAll = !showAll; renderProjects(currentFilter);
+  if (!showAll) document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+});
 
 document.getElementById('filters').addEventListener('click', e => {
   const button = e.target.closest('[data-filter]');
@@ -1121,7 +1220,20 @@ if (matchMedia('(hover: hover)').matches) {
   });
 }
 
+/* Phones: embedded live sites often render shrunken or clipped inside a small frame, so show a launch card
+   with a big "Open live site" button and an optional, properly sized phone-frame preview. */
+const SMALL = matchMedia('(max-width: 800px), (hover: none)');
+function mobilePreview(p) {
+  return `<div class="mprev" style="--c:${p.color}">
+      <div class="mprev-art"><span>${p.mediaLabel}</span></div>
+      <a class="mprev-open" href="${p.live}" target="_blank" rel="noopener">Open live site ↗</a>
+      <button type="button" class="mprev-load" data-load="${p.live}">Preview here</button>
+    </div>`;
+}
+let lastFocus = null;
 function openModal(p) {
+  lastFocus = document.activeElement;
+  document.body.style.overflow = 'hidden';
   modalRoot.innerHTML = `
     <div class="modal-backdrop">
       <div class="modal" role="dialog" aria-modal="true" aria-label="${p.name}">
@@ -1131,7 +1243,9 @@ function openModal(p) {
         </div>
         <div class="preview">
           <div class="browser"><div class="dots">● ● ●</div><div class="address">${p.live || 'Live URL not configured'}</div></div>
-          ${p.live && p.embed !== false
+          ${p.live && p.embed !== false && SMALL.matches
+            ? mobilePreview(p)
+            : p.live && p.embed !== false
             ? `<iframe title="${p.name}" src="${p.live}"></iframe>`
             : `<div class="empty-preview">${p.live
               ? `<div><p>This site can’t be previewed inside another page.</p>${link(p.live, 'Open live site')}</div>`
@@ -1142,16 +1256,34 @@ function openModal(p) {
     </div>`;
   modalRoot.querySelector('[data-close]').focus();
 }
-const closeModal = () => { modalRoot.innerHTML = ''; };
+const closeModal = () => {
+  if (!modalRoot.innerHTML) return;
+  modalRoot.innerHTML = ''; document.body.style.overflow = '';
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+};
 
 grid.addEventListener('click', e => {
   const trigger = e.target.closest('[data-open]');
   if (trigger) openModal(projects[trigger.dataset.open]);
 });
 modalRoot.addEventListener('click', e => {
-  if (e.target.matches('.modal-backdrop, [data-close]')) closeModal();
+  if (e.target.matches('.modal-backdrop, [data-close]')) return closeModal();
+  const load = e.target.closest('[data-load]');
+  if (load) {
+    const box = load.closest('.mprev'), frame = document.createElement('iframe');
+    frame.className = 'mframe'; frame.title = 'Live preview'; frame.src = load.dataset.load;
+    box.replaceWith(frame);
+  }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeMenu(); } });
+
+const menuBtn = document.getElementById('menu-btn'), navLinks = document.getElementById('nav-links');
+function closeMenu() { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu'; }
+menuBtn.addEventListener('click', () => {
+  const open = !navLinks.classList.contains('open');
+  navLinks.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.textContent = open ? 'Close' : 'Menu';
+});
+navLinks.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
 </script>
 </body>
 </html>

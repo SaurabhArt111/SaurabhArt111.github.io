@@ -3,80 +3,905 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yarn Calculator – Warping calculator for Android</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yarn Calculator – Warp yarn weight &amp; length calculator (Denier, Ne, Tex)</title>
   <meta name="description"
-    content="Yarn Calculator: work out warp yarn weight or length from ends and denier. Works offline.">
+    content="Free warping calculator for textile work. Find warp yarn weight from length, or length from weight, using Denier, Cotton count (Ne) or Tex. Works offline on Android, in English and Hindi.">
+  <meta name="theme-color" content="#fef7ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Yarn Calculator – warping calculator">
+  <meta property="og:description" content="Warp yarn weight ↔ length from ends and yarn count. Denier, Cotton Ne and Tex.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://saurabhart111.github.io/yarncalc/">
+  <link rel="canonical" href="https://saurabhart111.github.io/yarncalc/">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%234f378b'/%3E%3Cg fill='none' stroke='%23eaddff' stroke-width='3' stroke-linecap='round'%3E%3Crect x='12' y='9' width='24' height='5' rx='2.5'/%3E%3Crect x='12' y='34' width='24' height='5' rx='2.5'/%3E%3Cpath d='M16 14v20M32 14v20M16 20l16 4M16 26l16 4'/%3E%3C/g%3E%3C/svg%3E">
   <style>
     :root {
       color-scheme: light dark;
       --bg: #fef7ff;
-      --fg: #1d1b20;
-      --mute: #7a757f;
-      --accent: #6750a4;
-      --card: #f3edf7;
+      --s1: #f7f2fa;
+      --s2: #f3edf7;
+      --s3: #ece6f0;
+      --on: #1d1b20;
+      --on2: #49454f;
+      --on3: #7a757f;
+      --out: #cac4d0;
+      --pri: #6750a4;
+      --onpri: #fff;
+      --pc: #eaddff;
+      --onpc: #21005d;
+      --err: #b3261e;
+      --warp: rgba(103, 80, 164, .14);
+      --shadow: 0 18px 50px -24px rgba(60, 40, 110, .45);
+      --ease: cubic-bezier(.2, 0, 0, 1);
+      --font: Roboto, "Segoe UI", system-ui, -apple-system, "Noto Sans Devanagari", sans-serif
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #141218;
-        --fg: #e6e0e9;
-        --mute: #948f99;
-        --accent: #cfbcff;
-        --card: #211f26;
+        --s1: #1d1b20;
+        --s2: #211f26;
+        --s3: #2b2930;
+        --on: #e6e0e9;
+        --on2: #cac4d0;
+        --on3: #948f99;
+        --out: #49454f;
+        --pri: #cfbcff;
+        --onpri: #381e72;
+        --pc: #4f378b;
+        --onpc: #eaddff;
+        --err: #f2b8b5;
+        --warp: rgba(207, 188, 255, .12);
+        --shadow: 0 18px 50px -24px rgba(0, 0, 0, .8)
       }
     }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
     body {
-      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 48px 20px;
-      color: var(--fg);
+      margin: 0;
+      font: 16px/1.6 var(--font);
+      color: var(--on);
       background: var(--bg);
-    }
-
-    h1 {
-      font-size: 30px;
-      margin: 0 0 6px;
-    }
-
-    p {
-      margin: 0 0 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 18px 20px;
-      margin: 24px 0;
+      -webkit-text-size-adjust: 100%
     }
 
     a {
-      color: var(--accent);
+      color: var(--pri)
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      border: 0;
+      background: none;
+      cursor: pointer
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--pri);
+      outline-offset: 2px
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 max(20px, env(safe-area-inset-left))
+    }
+
+    svg.i {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none
+    }
+
+    /* ── top bar ── */
+    header.bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in srgb, var(--out) 50%, transparent)
+    }
+
+    header.bar .wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 64px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--on);
+      text-decoration: none;
+      margin-right: auto
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--pc);
+      color: var(--onpc);
+      display: grid;
+      place-items: center
+    }
+
+    .logo svg {
+      width: 22px;
+      height: 22px
+    }
+
+    .bar nav {
+      display: flex;
+      gap: 4px
+    }
+
+    .bar nav a {
+      color: var(--on2);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 100px
+    }
+
+    .bar nav a:hover {
+      background: var(--s2);
+      color: var(--on)
+    }
+
+    .bar nav a.back {
+      border: 1px solid var(--out)
+    }
+
+    /* ── hero ── */
+    .hero {
+      position: relative;
+      padding: 64px 0 80px;
+      overflow: hidden
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 340px;
+      background: repeating-linear-gradient(90deg, transparent 0 9px, var(--warp) 9px 10px);
+      -webkit-mask: linear-gradient(#000, transparent);
+      mask: linear-gradient(#000, transparent);
+      pointer-events: none
+    }
+
+    .hero .wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 56px;
+      align-items: center
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
       font-weight: 600;
+      color: var(--onpc);
+      background: var(--pc);
+      padding: 6px 12px;
+      border-radius: 100px
+    }
+
+    h1 {
+      font-size: clamp(34px, 5.2vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -.02em;
+      margin: 18px 0 16px
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--pri)
+    }
+
+    .lead {
+      font-size: 18px;
+      color: var(--on2);
+      max-width: 520px;
+      margin: 0 0 24px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 24px;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 15.5px;
+      text-decoration: none;
+      transition: transform .12s var(--ease), background-color .2s
+    }
+
+    .btn:active {
+      transform: scale(.97)
+    }
+
+    .btn.fill {
+      background: var(--pri);
+      color: var(--onpri)
+    }
+
+    .btn.line {
+      border: 1px solid var(--out);
+      color: var(--on2)
+    }
+
+    .btn.line small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on3)
+    }
+
+    /* ── calculator ── */
+    .calc {
+      background: var(--s1);
+      border-radius: 32px;
+      padding: 22px 20px 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid color-mix(in srgb, var(--out) 40%, transparent)
+    }
+
+    .sys {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--s3);
+      border-radius: 100px;
+      padding: 3px
+    }
+
+    .sys .ind {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc((100% - 6px) / 3);
+      border-radius: 100px;
+      background: var(--pc);
+      transform: translateX(calc(var(--si, 0) * 100%));
+      transition: transform .3s var(--ease)
+    }
+
+    .sys button {
+      position: relative;
+      z-index: 1;
+      height: 40px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--on2)
+    }
+
+    .sys button[aria-selected=true] {
+      color: var(--onpc)
+    }
+
+    .sysdesc {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--on2);
+      margin: 8px 0 16px;
+      min-height: 20px
+    }
+
+    .lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      color: var(--on2);
+      margin: 0 4px 8px
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--out);
+      border-radius: 100px;
+      overflow: hidden;
+      margin-bottom: 16px
+    }
+
+    .seg button {
+      height: 44px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--on2);
+      transition: background-color .2s, color .2s
+    }
+
+    .seg button+button {
+      border-left: 1px solid var(--out)
+    }
+
+    .seg button[aria-pressed=true] {
+      background: var(--pc);
+      color: var(--onpc)
+    }
+
+    .field {
+      position: relative;
+      margin-bottom: 12px
+    }
+
+    .field input {
+      width: 100%;
+      height: 58px;
+      padding: 22px 64px 6px 16px;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      background: var(--s3);
+      color: var(--on);
+      font: 500 17px var(--font);
+      font-variant-numeric: tabular-nums;
+      outline: 0;
+      caret-color: var(--pri);
+      transition: border-color .15s
+    }
+
+    .field input:focus {
+      border-color: var(--pri)
+    }
+
+    .field.bad input {
+      border-color: var(--err)
+    }
+
+    .field label {
+      position: absolute;
+      left: 16px;
+      top: 18px;
+      font-size: 16px;
+      color: var(--on3);
+      pointer-events: none;
+      transform-origin: left top;
+      transition: transform .18s var(--ease), color .18s
+    }
+
+    .field input:focus+label,
+    .field input:not(:placeholder-shown)+label {
+      transform: translateY(-11px) scale(.75)
+    }
+
+    .field input:focus+label {
+      color: var(--pri)
+    }
+
+    .field .suf {
+      position: absolute;
+      right: 16px;
+      top: 19px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--on3);
+      pointer-events: none
+    }
+
+    .res {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px
+    }
+
+    .tile {
+      text-align: left;
+      background: var(--pc);
+      color: var(--onpc);
+      border-radius: 22px;
+      padding: 14px 16px;
+      min-width: 0;
+      position: relative
+    }
+
+    .tile .k {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      opacity: .8
+    }
+
+    .tile .v {
+      display: block;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -.5px;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .tile .v.sm {
+      font-size: 21px
+    }
+
+    .tile .u {
+      font-size: 13px;
+      opacity: .8
+    }
+
+    .tile .cp {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 18px;
+      height: 18px;
+      opacity: .7
+    }
+
+    .tile.given {
+      background: var(--s3);
+      color: var(--on)
+    }
+
+    .hint {
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--err);
+      text-align: center;
+      margin: 10px 0 0
+    }
+
+    .hint.ok {
+      color: var(--on3);
+      font-weight: 500
+    }
+
+    .calc .acts {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px
+    }
+
+    .calc .acts .btn {
+      height: 46px;
+      flex: 1;
+      font-size: 14.5px
+    }
+
+    /* ── sections ── */
+    section.block {
+      padding: 72px 0;
+      border-top: 1px solid color-mix(in srgb, var(--out) 50%, transparent)
+    }
+
+    h2 {
+      font-size: clamp(26px, 3.4vw, 36px);
+      letter-spacing: -.01em;
+      line-height: 1.2;
+      margin: 0 0 10px
+    }
+
+    .sub {
+      color: var(--on2);
+      margin: 0 0 32px;
+      max-width: 620px
+    }
+
+    .meta {
+      font-size: 14px;
+      color: var(--on3);
+      margin: 0 0 22px
+    }
+
+    .soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--on2);
+      border: 1px solid var(--out);
+      border-radius: 100px;
+      padding: 8px 16px;
+      margin: 0
+    }
+
+    .soon svg {
+      width: 16px;
+      height: 16px
+    }
+
+    .flist {
+      border-top: 1px solid color-mix(in srgb, var(--out) 60%, transparent)
+    }
+
+    .frow {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 8px 24px;
+      padding: 18px 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--out) 60%, transparent)
+    }
+
+    .frow h3 {
+      font-size: 17px;
+      margin: 0
+    }
+
+    .frow span {
+      font-size: 13px;
+      color: var(--on3)
+    }
+
+    .frow code {
+      display: block;
+      font: 500 14px/1.7 ui-monospace, "Cascadia Mono", Menlo, monospace;
+      color: var(--pri);
+      overflow-x: auto;
+      white-space: nowrap
     }
 
     footer {
-      color: var(--mute);
+      border-top: 1px solid color-mix(in srgb, var(--out) 50%, transparent);
+      padding: 28px 0 calc(28px + env(safe-area-inset-bottom));
+      color: var(--on3);
+      font-size: 14px
+    }
+
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      align-items: center
+    }
+
+    footer a {
+      color: var(--on2)
+    }
+
+    footer .sp {
+      margin-left: auto
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 140%);
+      background: var(--on);
+      color: var(--bg);
+      padding: 12px 18px;
+      border-radius: 12px;
       font-size: 14px;
-      margin-top: 40px;
+      opacity: 0;
+      transition: transform .24s var(--ease), opacity .2s;
+      z-index: 20;
+      pointer-events: none
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1
+    }
+
+    /* ── responsive ── */
+    @media (max-width: 900px) {
+      .hero .wrap {
+        grid-template-columns: 1fr;
+        gap: 36px
+      }
+
+    }
+
+    @media (max-width: 560px) {
+      .bar nav a:not(.back) {
+        display: none
+      }
+
+      .hero {
+        padding: 32px 0 48px
+      }
+
+      .lead {
+        font-size: 16.5px
+      }
+
+      .frow {
+        grid-template-columns: 1fr
+      }
+
+      .frow code {
+        font-size: 13px
+      }
+
+      section.block {
+        padding: 52px 0
+      }
+
+      .calc {
+        padding: 18px 14px 16px;
+        border-radius: 28px
+      }
+
+      .tile .v {
+        font-size: 23px
+      }
+
+      .tile .v.sm {
+        font-size: 18px
+      }
+
+      footer .sp {
+        margin-left: 0;
+        width: 100%
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
     }
   </style>
 </head>
 
 <body>
-  <h1>Yarn Calculator</h1>
-  <p>A warping calculator for textile work: find yarn weight from length, ends and denier, or length from weight.
-    Supports Denier, Cotton count (Ne) and Tex systems. Works offline, in English and Hindi.</p>
-  <div class="card">
-    <p><strong>Formulas</strong></p>
-    <p>Denier: kg = ends × m × D ÷ 9,000,000<br>Cotton (Ne): kg = ends × m ÷ (1,693.36 × Ne)<br>Tex: kg = ends × m × tex
-      ÷ 1,000,000</p>
-  </div>
-  <p><a href="privacy.html">Privacy policy</a> · <a href="https://saurabhart111.github.io/">More from the developer</a>
-  </p>
-  <footer>Contact: see the developer email on the app’s Google Play page.</footer>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="spool" viewBox="0 0 24 24">
+        <rect x="4" y="3" width="16" height="3.5" rx="1.7" />
+        <rect x="4" y="17.5" width="16" height="3.5" rx="1.7" />
+        <path d="M7 6.5v11M17 6.5v11M7 10l10 2.5M7 13.5l10 2.5" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2.5" />
+        <path d="M5.5 15H5a1.5 1.5 0 01-1.5-1.5V5A1.5 1.5 0 015 3.5h8.5A1.5 1.5 0 0115 5v.5" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path d="M5 3.5l14 8.5-14 8.5z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="logo"><svg class="i">
+            <use href="#spool" />
+          </svg></span>Yarn Calculator</a>
+      <nav aria-label="Page">
+        <a href="#formulas">Formulas</a>
+        <a href="privacy.html">Privacy</a>
+        <a class="back" href="../">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="kicker"><svg class="i" style="width:16px;height:16px">
+              <use href="#spool" />
+            </svg>Android app for warping</span>
+          <h1>Warp yarn weight and length, <em>in seconds.</em></h1>
+          <p class="lead">Enter the length or weight, the number of ends and your yarn count. The answer appears as you
+            type.</p>
+          <p class="meta">Denier · Cotton Ne · Tex &nbsp;·&nbsp; works offline &nbsp;·&nbsp; English &amp; हिंदी</p>
+          <p class="soon"><svg class="i">
+              <use href="#play" />
+            </svg>Coming soon to Google Play</p>
+        </div>
+
+        <!-- Working calculator: same formulas as the app -->
+        <div class="calc" id="try" role="region" aria-label="Yarn calculator">
+          <div class="sys" id="sys" role="tablist" aria-label="Yarn count system">
+            <span class="ind" aria-hidden="true"></span>
+            <button role="tab" data-sys="0" aria-selected="true">Denier</button>
+            <button role="tab" data-sys="1" aria-selected="false">Cotton Ne</button>
+            <button role="tab" data-sys="2" aria-selected="false">Tex</button>
+          </div>
+          <p class="sysdesc" id="sysdesc">Polyester · Nylon · Viscose · Filament</p>
+          <span class="lbl" id="find-l">What to find</span>
+          <div class="seg" role="group" aria-labelledby="find-l">
+            <button data-mode="kg" aria-pressed="true">Kilogram</button>
+            <button data-mode="m" aria-pressed="false">Meter</button>
+          </div>
+          <div class="field" id="f-q"><input id="q" inputmode="decimal" placeholder=" " autocomplete="off"
+              enterkeyhint="next"><label for="q" id="q-l">Quantity (meters)</label><span class="suf" id="q-s">m</span>
+          </div>
+          <div class="field" id="f-e"><input id="e" inputmode="numeric" placeholder=" " autocomplete="off"
+              enterkeyhint="next"><label for="e">Number of ends</label><span class="suf">ends</span></div>
+          <div class="field" id="f-c"><input id="c" inputmode="decimal" placeholder=" " autocomplete="off"
+              enterkeyhint="done"><label for="c" id="c-l">Denier</label><span class="suf" id="c-s">D</span></div>
+          <div class="res" aria-live="polite">
+            <button class="tile" id="t-w" title="Copy weight"><span class="k">Weight</span><span class="v"
+                id="r-w">—</span><span class="u">kilograms</span><svg class="i cp">
+                <use href="#copy" />
+              </svg></button>
+            <button class="tile given" id="t-l" title="Copy length"><span class="k">Length</span><span class="v"
+                id="r-l">—</span><span class="u">meters</span><svg class="i cp">
+                <use href="#copy" />
+              </svg></button>
+          </div>
+          <p class="hint ok" id="hint">Results update as you type.</p>
+          <div class="acts">
+            <button class="btn line" id="clear">Clear</button>
+            <button class="btn fill" id="copy"><svg class="i">
+                <use href="#copy" />
+              </svg>Copy result</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="formulas">
+      <div class="wrap">
+        <h2>Formulas</h2>
+        <p class="sub">Ends = total warp ends, m = warp length in meters. The calculator above and the app use exactly
+          these.</p>
+        <div class="flist">
+          <div class="frow">
+            <div><h3>Denier</h3><span>grams per 9,000 m</span></div>
+            <div><code>kg = ends × m × D ÷ 9,000,000</code><code>m = kg × 9,000,000 ÷ (ends × D)</code></div>
+          </div>
+          <div class="frow">
+            <div><h3>Cotton Ne</h3><span>840-yd hanks per lb</span></div>
+            <div><code>kg = ends × m ÷ (1,693.36 × Ne)</code><code>m = kg × 1,693.36 × Ne ÷ ends</code></div>
+          </div>
+          <div class="frow">
+            <div><h3>Tex</h3><span>grams per 1,000 m</span></div>
+            <div><code>kg = ends × m × tex ÷ 1,000,000</code><code>m = kg × 1,000,000 ÷ (ends × tex)</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Saurabh Maurya</span>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="../">Portfolio</a>
+      <span class="sp">Your numbers never leave your device.</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const SYS = [
+      { name: 'Denier', desc: 'Polyester · Nylon · Viscose · Filament', label: 'Denier', suf: 'D' },
+      { name: 'Cotton Ne', desc: 'Cotton · Spun polyester · PC', label: 'Count (Ne)', suf: 'Ne' },
+      { name: 'Tex', desc: 'Universal metric · any yarn', label: 'Tex', suf: 'tex' }
+    ];
+    const NE_K = 1693.36;
+    let sys = 0, mode = 'kg', last = null;
+    const counts = ['', '', ''];
+
+    /* Accepts Indian-script digits, "1,5" or "1.5", and thousands separators — same as the app */
+    const ZEROS = [0x660, 0x6F0, 0x966, 0x9E6, 0xA66, 0xAE6, 0xB66, 0xBE6, 0xC66, 0xCE6, 0xD66, 0xFF10];
+    function parseNum(raw) {
+      let s = String(raw || '').replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u0A66-\u0A6F\u0AE6-\u0AEF\u0B66-\u0B6F\u0BE6-\u0BEF\u0C66-\u0C6F\u0CE6-\u0CEF\u0D66-\u0D6F\uFF10-\uFF19]/g,
+        ch => { const n = ch.charCodeAt(0); for (const z of ZEROS) if (n >= z && n <= z + 9) return String(n - z); return ch })
+        .trim().replace(/[\s\u00a0\u202f'_]/g, '');
+      if (!s) return NaN;
+      const dot = s.includes('.'), comma = s.includes(',');
+      if (dot && comma) s = s.lastIndexOf('.') > s.lastIndexOf(',') ? s.replace(/,/g, '') : s.replace(/\./g, '').replace(',', '.');
+      else if (comma) { const p = s.split(','); s = (p.length === 2 && p[1].length !== 3) ? p[0] + '.' + p[1] : p.join('') }
+      return /^(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : NaN;
+    }
+    const cache = {};
+    function fmt(x, max, min = 0) {
+      x = +(+x).toPrecision(15);
+      if (x !== 0 && Math.abs(x) < Math.pow(10, -max)) return x.toPrecision(3);
+      const k = max + ':' + min;
+      return (cache[k] || (cache[k] = new Intl.NumberFormat('en-IN', { maximumFractionDigits: max, minimumFractionDigits: min }))).format(x);
+    }
+    function compute(q, e, c) {
+      let w, m;
+      if (mode === 'kg') { m = q; w = sys === 1 ? q * e / (NE_K * c) : sys === 2 ? q * e * c / 1e6 : q * e * c / 9e6 }
+      else { w = q; m = sys === 1 ? q * NE_K * c / e : sys === 2 ? q * 1e6 / (e * c) : q * 9e6 / (e * c) }
+      return isFinite(w) && isFinite(m) ? { w, m } : null;
+    }
+    const lenText = m => mode === 'kg' ? fmt(m, 3) : fmt(m, m < 100 ? 2 : 0);
+
+    function update() {
+      const q = parseNum($('q').value), e = parseNum($('e').value), c = parseNum($('c').value);
+      const raw = [$('q').value, $('e').value, $('c').value];
+      const bad = { q: raw[0] && !(q > 0), e: raw[1] && !(e > 0 && Number.isInteger(e)), c: raw[2] && !(c > 0) };
+      $('f-q').classList.toggle('bad', !!bad.q); $('f-e').classList.toggle('bad', !!bad.e); $('f-c').classList.toggle('bad', !!bad.c);
+      const hint = $('hint');
+      if (bad.e && e > 0) { hint.className = 'hint'; hint.textContent = 'Number of ends must be a whole number' }
+      else if (bad.q || bad.e || bad.c) { hint.className = 'hint'; hint.textContent = 'Please enter numbers greater than zero' }
+      else { hint.className = 'hint ok'; hint.textContent = 'Results update as you type.' }
+      const r = (q > 0 && e > 0 && Number.isInteger(e) && c > 0) ? compute(q, e, c) : null;
+      last = r ? { ...r, e } : null;
+      const w = r ? fmt(r.w, 3, 3) : '—', l = r ? lenText(r.m) : '—';
+      $('r-w').textContent = w; $('r-l').textContent = l;
+      $('r-w').classList.toggle('sm', w.length > 10); $('r-l').classList.toggle('sm', l.length > 10);
+    }
+    function setSys(n) {
+      n = (n + 3) % 3; if (n === sys) return;
+      counts[sys] = $('c').value; sys = n; $('c').value = counts[n];
+      document.querySelectorAll('[data-sys]').forEach(b => b.setAttribute('aria-selected', +b.dataset.sys === n));
+      $('sys').style.setProperty('--si', n);
+      $('sysdesc').textContent = SYS[n].desc; $('c-l').textContent = SYS[n].label; $('c-s').textContent = SYS[n].suf;
+      update();
+    }
+    function setMode(m) {
+      mode = m;
+      document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+      $('q-l').textContent = m === 'kg' ? 'Quantity (meters)' : 'Quantity (kilograms)'; $('q-s').textContent = m === 'kg' ? 'm' : 'kg';
+      /* the tile you typed is grey; the answer is highlighted */
+      $('t-w').classList.toggle('given', m === 'm'); $('t-l').classList.toggle('given', m === 'kg');
+      update();
+    }
+    let toastT = 0;
+    function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 1600) }
+    async function copy(t) {
+      try { await navigator.clipboard.writeText(t) } catch (e) { const a = Object.assign(document.createElement('textarea'), { value: t }); document.body.appendChild(a); a.select(); try { document.execCommand('copy') } catch (_) { } a.remove() }
+      toast('Copied');
+    }
+
+    document.querySelectorAll('[data-sys]').forEach(b => b.addEventListener('click', () => setSys(+b.dataset.sys)));
+    document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    ['q', 'e', 'c'].forEach((id, i, all) => {
+      $(id).addEventListener('input', update);
+      $(id).addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); i < 2 ? $(all[i + 1]).focus() : $(id).blur() } });
+    });
+    $('t-w').addEventListener('click', () => last && copy('Weight: ' + fmt(last.w, 3, 3) + ' kg'));
+    $('t-l').addEventListener('click', () => last && copy('Length: ' + lenText(last.m) + ' m'));
+    $('copy').addEventListener('click', () => {
+      if (!last) return toast('Enter all three values first');
+      copy('Weight: ' + fmt(last.w, 3, 3) + ' kg\nLength: ' + lenText(last.m) + ' m\nEnds: ' + fmt(last.e, 0) + ' ends');
+    });
+    $('clear').addEventListener('click', () => { ['q', 'e', 'c'].forEach(id => $(id).value = ''); counts.fill(''); update(); $('q').focus() });
+
+    /* Swipe left/right on the calculator card switches the yarn system, like in the app */
+    (function swipe() {
+      const card = $('try'); let x0 = null, y0 = 0;
+      card.addEventListener('touchstart', e => { if (e.target.closest('input')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }, { passive: true });
+      card.addEventListener('touchend', e => {
+        if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.3) setSys(sys + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    })();
+    setMode('kg');
+  </script>
 </body>
 
 </html>
